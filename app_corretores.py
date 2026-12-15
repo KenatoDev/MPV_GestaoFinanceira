@@ -2,26 +2,65 @@ import pandas as pd
 import streamlit as st
 
 st.set_page_config(
-    page_title="Simulador Financeiro para Corretores",
-    page_icon="🏠",
+    page_title="BrokCash | Gestão Financeira para Corretores",
+    page_icon="💚",
     layout="wide",
+)
+
+# Estilo visual BrokCash (Azul-Marinho + Verde Crescimento)
+st.markdown(
+    """
+    <style>
+        .brok-hero {
+            background: linear-gradient(135deg, #0F172A 0%, #1E3A5F 70%, #0F9D58 100%);
+            padding: 1.6rem 2rem;
+            border-radius: 14px;
+            color: #FFFFFF;
+            margin-bottom: 1.2rem;
+        }
+        .brok-hero h1 {
+            color: #FFFFFF !important;
+            margin: 0;
+            font-size: 2rem;
+            letter-spacing: -0.5px;
+        }
+        .brok-badge {
+            display: inline-block;
+            background-color: rgba(16, 185, 129, 0.22);
+            border: 1px solid #10B981;
+            color: #A7F3D0;
+            padding: 0.18rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .brok-slogan {
+            color: #E2E8F0;
+            font-size: 1.05rem;
+            margin: 0.35rem 0 0 0;
+        }
+        div[data-testid="stMetric"] {
+            background-color: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-left: 4px solid #0F9D58;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+        }
+    </style>
+    <div class="brok-hero">
+        <span class="brok-badge">VERSÃO BETA • CORRETORES</span>
+        <h1>BrokCash</h1>
+        <p class="brok-slogan">Transforme suas comissões em um negócio previsível.</p>
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
 
 
 def fmt_brl(valor: float) -> str:
     return f"R$ {valor:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
-
-st.title("🏠 Simulador Financeiro para Corretores de Imóveis")
-st.caption(
-    "Workshop Educação Financeira para Corretores — RE/MAX Vida Nova | "
-    "Projeto de Extensão II — Gestão em Negócios Imobiliários (Paulo Kenato)"
-)
-
-st.info(
-    "**Método das 4 Fatias (Separação PF × PJ):** trate cada comissão como faturamento da sua empresa, "
-    "não como salário líquido. Simule abaixo a divisão ideal da comissão e o seu fôlego de caixa."
-)
 
 if "comissao_valor" not in st.session_state:
     st.session_state.comissao_valor = 10000.0
@@ -47,7 +86,7 @@ with col_esq:
         key="comissao_valor",
     )
 
-    st.markdown("**Ajuste das 4 Fatias (%)**")
+    st.markdown("**Método das 4 Fatias (%)**")
     p_imp = st.slider("Impostos / MEI / Contabilidade (%)", 0, 30, 10)
     p_mkt = st.slider("Prospecção e Marketing (%)", 0, 40, 15)
     p_res = st.slider("Capital de Giro / Reserva (%)", 0, 50, 25)
@@ -55,7 +94,7 @@ with col_esq:
 
     soma_perc = p_imp + p_mkt + p_res + p_pro
     if soma_perc != 100:
-        st.error(f"⚠️ A soma das fatias está em **{soma_perc}%**. Ajuste os controles para totalizar **100%**.")
+        st.error(f"⚠️ A soma das fatias está em **{soma_perc}%**. Ajuste para fechar em **100%**.")
     else:
         st.success("✅ Distribuição fechada em **100%**.")
 
@@ -98,7 +137,7 @@ with col_dir:
     })
 
     st.dataframe(df_div, use_container_width=True, hide_index=True)
-    st.bar_chart(df_div.set_index("Fatia")[["Valor (R$)"]])
+    st.bar_chart(df_div.set_index("Fatia")[["Valor (R$)"]], color="#0F9D58")
 
     st.divider()
     st.markdown("### ⏳ Termômetro de Fôlego Financeiro")
@@ -134,7 +173,4 @@ with col_dir:
         )
 
 st.divider()
-st.caption(
-    "Ferramenta educativa de apoio ao Workshop 'Educação Financeira para Corretores' — "
-    "Separe suas contas, proteja seu capital de giro e trate sua carreira como um negócio."
-  )
+st.caption("BrokCash • Controle financeiro inteligente para corretores de imóveis.")

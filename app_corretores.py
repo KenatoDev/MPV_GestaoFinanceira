@@ -16,7 +16,7 @@ st.markdown(
             padding: 1.6rem 2rem;
             border-radius: 14px;
             color: #FFFFFF;
-            margin-bottom: 1.2rem;
+            margin-bottom: 0.9rem;
         }
         .brok-hero h1 {
             color: #FFFFFF !important;
@@ -40,6 +40,11 @@ st.markdown(
             font-size: 1.05rem;
             margin: 0.35rem 0 0 0;
         }
+        .brok-meta {
+            color: #CBD5E1;
+            font-size: 0.85rem;
+            margin: 0.6rem 0 0 0;
+        }
         div[data-testid="stMetric"] {
             background-color: #FFFFFF;
             border: 1px solid #CBD5E1;
@@ -49,13 +54,28 @@ st.markdown(
         }
     </style>
     <div class="brok-hero">
-        <span class="brok-badge">VERSÃO BETA • CORRETORES</span>
+        <span class="brok-badge">PROJETO DE EXTENSÃO INTERDISCIPLINAR • VERSÃO BETA</span>
         <h1>BrokCash</h1>
         <p class="brok-slogan">Transforme suas comissões em um negócio previsível.</p>
+        <p class="brok-meta">
+            Atividades Práticas Interdisciplinares de Extensão II • Gestão em Negócios Imobiliários •
+            Desenvolvido por <strong>Paulo Kenato Gomes Francisco Carvalho</strong> (Matrícula: 01870493)
+        </p>
     </div>
     """,
     unsafe_allow_html=True,
 )
+
+with st.expander("ℹ️ Sobre o Projeto de Extensão Interdisciplinar"):
+    st.markdown(
+        "- **Natureza:** Projeto de Extensão Interdisciplinar — *Atividades Práticas Interdisciplinares de Extensão II*\n"
+        "- **Instituição:** Grupo Ser Educacional | **Curso:** Gestão em Negócios Imobiliários\n"
+        "- **Discente Responsável:** Paulo Kenato Gomes Francisco Carvalho (**Matrícula:** 01870493)\n"
+        "- **Área Temática:** Empreendedorismo para um Futuro Financeiramente Sustentável\n"
+        "- **Ação Aplicada:** Workshop *Educação Financeira para Corretores* — RE/MAX Vida Nova (Carpina – PE)\n"
+        "- **Objetivo:** Apoiar corretores de imóveis na separação entre finanças pessoais (PF) e profissionais (PJ), "
+        "no provisionamento de custos de campo e na formação de capital de giro frente à renda variável."
+    )
 
 
 def fmt_brl(valor: float) -> str:
@@ -173,4 +193,8 @@ with col_dir:
         )
 
 st.divider()
-st.caption("BrokCash • Controle financeiro inteligente para corretores de imóveis.")
+st.caption(
+    "BrokCash • Projeto de Extensão Interdisciplinar (Atividades Práticas Interdisciplinares de Extensão II) | "
+    "Gestão em Negócios Imobiliários — Paulo Kenato Gomes Francisco Carvalho (Matrícula: 01870493) | "
+    "Grupo Ser Educacional"
+)
